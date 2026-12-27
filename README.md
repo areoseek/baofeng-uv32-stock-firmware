@@ -3,8 +3,10 @@
 How the stock firmware was read out of a Baofeng UV-32, and a script that turns your own dump back into an image the
 radio's loader accepts. One radio so far.
 
-**The firmware itself is not in this repository.** It is Baofeng's code. The script makes the image from your own dump
-and Baofeng's public UV-25 Plus update.
+**This repository includes the raw firmware image** (`Baofeng-UV-32-stock-Ver0.30.bin`), rebuilt from a dump of the
+radio. This is Baofeng's code, extracted from hardware — a pure extraction, not my own work, and not claimed as such.
+It is posted for repair and research. The rebuild script is still here so you can regenerate the same image from your
+own dump.
 
 > **Status, 27 December 2026.** The rebuilt image was written to the radio it came from. The stock program starts and
 > answers the programming cable as `UV32PRO`. Before a full power-off (cable unplugged) the settings memory read as
@@ -29,7 +31,7 @@ and Baofeng's public UV-25 Plus update.
 |---|---|
 | Loader, `0x08000000`-`0x08000FFF` | `4d2aed431326e8c9b7abbeaa9cad667cbcd53899fbb62f0137369f58ecc0dbc4` |
 | Stock app without its first 2 KB, `0x08001800`-`0x08019BFF` | `bd8e35391ebb90a7e1ceba55bb3456f6bf3ec7290941e21c76599dcf2b573d84` |
-| Rebuilt app, `0x08001000`-`0x08019BFF` (101,376 bytes) | `5effed18379c734a166c970737acbffc26e2559307ee59068165aef8dbe77170` |
+| Rebuilt app, `0x08001000`-`0x08019BFF` (101,376 bytes) — the file `Baofeng-UV-32-stock-Ver0.30.bin` in this repo | `5effed18379c734a166c970737acbffc26e2559307ee59068165aef8dbe77170` |
 
 ## Three things to know before you flash anything
 

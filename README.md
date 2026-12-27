@@ -6,10 +6,10 @@ radio's loader accepts. One radio so far.
 **The firmware itself is not in this repository.** It is Baofeng's code. The script makes the image from your own dump
 and Baofeng's public UV-25 Plus update.
 
-> **Status, 27 December 2026.** The rebuilt image was written to the radio it came from. The stock program started and
-> answered the programming cable as `UV32PRO`. Right afterwards its settings memory read as blank over the cable; whether
-> that is only the memory chip being asleep is still being checked. Receive, transmit, menus and GPS are not checked
-> yet. **Don't flash this expecting a proven way back.**
+> **Status, 27 December 2026.** The rebuilt image was written to the radio it came from. The stock program starts and
+> answers the programming cable as `UV32PRO`. Before a full power-off (cable unplugged) the settings memory read as
+> blank; after one, the channels and the calibration page read the same as before the dump. Receive, transmit, menus and
+> GPS have not been tested yet, so treat it as promising, not proven.
 
 ## The radio
 
@@ -31,12 +31,14 @@ and Baofeng's public UV-25 Plus update.
 | Stock app without its first 2 KB, `0x08001800`-`0x08019BFF` | `bd8e35391ebb90a7e1ceba55bb3456f6bf3ec7290941e21c76599dcf2b573d84` |
 | Rebuilt app, `0x08001000`-`0x08019BFF` (101,376 bytes) | `5effed18379c734a166c970737acbffc26e2559307ee59068165aef8dbe77170` |
 
-## Two things to know before you flash anything
+## Three things to know before you flash anything
 
 1. **Loading the one-page dumper costs 2 KB, not 1 KB.** The loader's store routine (`0x080007E0`) erases the page it is
    given and the next one (`0x080005F0`). The page after the dumper came back blank.
 2. **Never write only the first pages back.** For the same reason, each write clears the page after it. Write the whole
    image, in order.
+3. **After flashing stock back, power the radio off completely** (switch off, cable unplugged, 10 seconds). Until then
+   the settings memory may read as blank. Don't reset or save anything in that state.
 
 ## Steps
 
